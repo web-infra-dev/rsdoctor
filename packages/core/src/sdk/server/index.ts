@@ -68,6 +68,8 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
 
   public port: number;
 
+  private readonly _assignPort: boolean;
+
   private _socket?: Socket;
 
   private disposed = true;
@@ -92,8 +94,8 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
     config?: RsdoctorServerOptions,
   ) {
     assert(typeof port === 'number');
-    // maybe the port will be rewrite in bootstrap()
     this.port = port;
+    this._assignPort = port === 0;
     this._router = new Router({ sdk, server: this, apis: Object.values(APIs) });
     this._innerClientPath = config?.innerClientPath || '';
     this._innerClientOverrides = config?.innerClientOverrides;
@@ -163,6 +165,19 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
   }
 
   private async createInnerServer() {
+    if (this._assignPort) {
+      if (this.port !== 0) {
+        try {
+          return await Server.createServer(this.port, this.host);
+        } catch (error) {
+          if (!isAddressInUseError(error)) {
+            throw error;
+          }
+        }
+      }
+      return Server.createServer(0, this.host);
+    }
+
     let expectedPort = this.port;
     let lastError: unknown;
 
@@ -170,16 +185,13 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
       const port = Server.getPortSync(expectedPort, this.host);
 
       try {
-        return {
-          port,
-          server: await Server.createServer(port, this.host),
-        };
+        return await Server.createServer(port, this.host);
       } catch (error) {
         if (!isAddressInUseError(error)) {
           throw error;
         }
         lastError = error;
-        expectedPort = port + 1;
+        expectedPort = port === 65_535 ? 0 : port + 1;
       }
     }
 
@@ -212,10 +224,9 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
       return;
     }
 
-    const { port, server } = await this.createInnerServer();
+    const server = await this.createInnerServer();
     const corsOptions = this.resolveCorsOptions();
-    // rewrite port when the default port is unavailable
-    this.port = port;
+    this.port = server.port;
     this._server = server;
     this._socket = new Socket({
       sdk: this.sdk,

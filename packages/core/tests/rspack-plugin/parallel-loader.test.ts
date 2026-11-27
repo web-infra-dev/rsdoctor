@@ -36,8 +36,8 @@ function occupyPort() {
 }
 
 describe('parallel loader server origin', () => {
-  it('reports a parallel loader after the server rebinds to a different port', async () => {
-    const blocker = await occupyPort();
+  it.each(['default', 'occupied'])('reports with %s port', async (mode) => {
+    const blocker = mode === 'occupied' ? await occupyPort() : undefined;
     const root = fs.mkdtempSync(
       path.join(fs.realpathSync(tmpdir()), 'rsdoctor-worker-'),
     );
@@ -49,7 +49,7 @@ describe('parallel loader server origin', () => {
       features: ['loader'],
       output: { reportDir: root },
       printLog: { serverUrls: false },
-      server: { port: blocker.port },
+      server: blocker && { port: blocker.port },
     });
 
     let resolveReport!: (data: SDK.LoaderData) => void;
@@ -82,7 +82,10 @@ describe('parallel loader server origin', () => {
         plugins: [plugin],
       });
       expect(stats?.toJson({ all: false, errors: true }).errors).toEqual([]);
-      expect(plugin.sdk.server.port).not.toBe(blocker.port);
+      expect(plugin.sdk.server.port).toBeGreaterThan(0);
+      if (blocker) {
+        expect(plugin.sdk.server.port).not.toBe(blocker.port);
+      }
 
       await expect(reported).resolves.toMatchObject([
         {
@@ -98,7 +101,7 @@ describe('parallel loader server origin', () => {
       ]);
     } finally {
       await plugin.sdk.dispose();
-      await blocker.close();
+      await blocker?.close();
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
