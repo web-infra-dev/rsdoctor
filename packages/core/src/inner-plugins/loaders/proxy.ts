@@ -1,5 +1,4 @@
 import type { Plugin as PluginType } from '@rsdoctor/shared/types';
-import { Plugin } from '@rsdoctor/shared/types';
 import { Utils as BuildUtils } from '@/build-utils/build';
 import type { ProxyLoaderOptions } from '../../types';
 import {
@@ -22,139 +21,97 @@ function addCacheMarkerDependency(
   }
 }
 
-const loaderModule: Plugin.LoaderDefinition<ProxyLoaderOptions, object> =
+type LoaderContext = PluginType.LoaderContext<ProxyLoaderOptions>;
+type LoaderResult = ReturnType<
+  PluginType.LoaderDefinition<ProxyLoaderOptions, object>
+>;
+
+function runTimedLoader(
+  context: LoaderContext,
+  isPitch: boolean,
+  input: string | Buffer,
+  run: (
+    context: ReturnType<typeof BuildUtils.createLoaderContextTrap>,
+  ) => LoaderResult,
+): LoaderResult {
+  const report = (
+    sync: boolean,
+    error: Error | null | undefined,
+    result: string | Buffer | null,
+    sourceMap?: string | PluginType.SourceMap,
+  ) =>
+    reportLoader(
+      context,
+      start,
+      startHRTime,
+      isPitch,
+      sync,
+      isPitch && error
+        ? `Loader Pitch ${sync ? 'Sync' : 'Async'} Error`
+        : input.toString(),
+      error,
+      result,
+      sourceMap,
+    );
+  const trap = BuildUtils.createLoaderContextTrap.call(
+    context,
+    (error, result, sourceMap) => report(false, error, result, sourceMap),
+  );
+
+  const start = Date.now();
+  const startHRTime = process.hrtime();
+  let result: LoaderResult;
+  try {
+    result = run(trap);
+  } catch (error) {
+    const pending = report(true, error as Error, null);
+    if (pending) {
+      return pending.then(() => {
+        throw error;
+      });
+    }
+    throw error;
+  }
+
+  if (result && !(result instanceof Promise)) {
+    const pending = report(true, null, result);
+    if (pending) return pending.then(() => result);
+  }
+  return result;
+}
+
+const loaderModule: PluginType.LoaderDefinition<ProxyLoaderOptions, object> =
   function (...args) {
     if (shouldSkipLoader(this)) {
       this.callback(null, ...args);
       return;
     }
-
     addCacheMarkerDependency(this);
-
     const mod = getOriginLoaderModule(this);
-
     if (mod.default) {
-      // https://webpack.js.org/api/loaders/#raw-loader
       if (mod.raw === false && Buffer.isBuffer(args[0])) {
         args[0] = args[0].toString();
       }
-      let start: number = 0;
-      let startHRTime: [number, number] = [0, 0];
-
-      const trap = BuildUtils.createLoaderContextTrap.call(
-        this,
-        (err, res, sourceMap) => {
-          reportLoader(
-            this,
-            start,
-            startHRTime,
-            false,
-            false,
-            args[0].toString(),
-            err,
-            res,
-            sourceMap,
-          );
-        },
+      return (
+        runTimedLoader(this, false, args[0], (trap) =>
+          mod.default.apply(trap, args),
+        ) || ''
       );
-
-      start = Date.now();
-      startHRTime = process.hrtime();
-
-      try {
-        const result = mod.default.apply(trap, args);
-
-        // sync function
-        if (result) {
-          if (!(result instanceof Promise)) {
-            reportLoader(
-              this,
-              start,
-              startHRTime,
-              false,
-              true,
-              args[0].toString(),
-              null,
-              result,
-            );
-          }
-        }
-
-        return result || '';
-      } catch (error) {
-        reportLoader(
-          this,
-          start,
-          startHRTime,
-          false,
-          true,
-          args[0].toString(),
-          error as Error,
-          null,
-        );
-        throw error;
-      }
     }
     this.callback(null, ...args);
   };
 
 export const pitch = function (
-  this: PluginType.LoaderContext<ProxyLoaderOptions>,
+  this: LoaderContext,
+  ...args: [] | Parameters<PluginType.PitchLoaderDefinitionFunction>
 ) {
-  if (shouldSkipLoader(this)) {
-    return;
-  }
-
+  if (shouldSkipLoader(this)) return;
   addCacheMarkerDependency(this);
-
   const mod = getOriginLoaderModule(this);
-
-  if (mod.pitch && typeof mod.pitch === 'function') {
-    let start: number = 0;
-    let startHRTime: [number, number] = [0, 0];
-
-    const trap = BuildUtils.createLoaderContextTrap.call(this, (err, res) => {
-      reportLoader(
-        this,
-        start,
-        startHRTime,
-        true,
-        false,
-        err ? 'Loader Pitch Async Error' : '',
-        err,
-        res,
-      );
-    });
-
-    start = Date.now();
-    startHRTime = process.hrtime();
-
-    try {
-      // @ts-ignore
-      // rslint-disable-next-line prefer-rest-params
-      const res = mod.pitch.apply(trap, arguments);
-
-      // with pitch result
-      if (res) {
-        if (!(res instanceof Promise)) {
-          reportLoader(this, start, startHRTime, true, true, '', null, res);
-        }
-      }
-
-      return res;
-    } catch (error) {
-      reportLoader(
-        this,
-        start,
-        startHRTime,
-        true,
-        true,
-        'Loader Pitch Sync Error',
-        error as Error,
-        null,
-      );
-      throw error;
-    }
+  if (typeof mod.pitch === 'function') {
+    return runTimedLoader(this, true, '', (trap) =>
+      Reflect.apply(mod.pitch, trap, args),
+    );
   }
 };
 

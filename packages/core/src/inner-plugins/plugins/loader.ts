@@ -195,7 +195,7 @@ export class InternalLoaderPlugin<
       {
         cacheMarkerPath,
         cwd: compiler.context || process.cwd(),
-        host: this.sdk.server.origin,
+        server: this.sdk.server,
         skipLoaders: this.options.loaderInterceptorOptions.skipLoaders, // not implement
       },
       compiler.resolverFactory.get('loader', compiler.options.resolveLoader),
