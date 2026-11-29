@@ -16,7 +16,12 @@ import {
 } from '../inner-plugins';
 import { getRspackNativePlugin } from '../inner-plugins/plugins/rspack';
 import { logger, time, timeEnd } from '../logger';
-import { findRoot, RsdoctorPrimarySDK, RsdoctorSDKController } from '../sdk';
+import {
+  findRoot,
+  RsdoctorPrimarySDK,
+  RsdoctorSDK,
+  RsdoctorSDKController,
+} from '../sdk';
 import type {
   RsdoctorRspackPluginInstance,
   RsdoctorRspackPluginOptions,
@@ -263,6 +268,14 @@ export class RsdoctorRspackPlugin<
         ]);
 
         if (!Loader.isVue(compiler)) {
+          compiler.hooks.beforeCompile.tapPromise(pluginTapName, () => {
+            const bootstrapTask = this.ensureBootstrap(context);
+            const serverReady =
+              context.sdk instanceof RsdoctorSDK
+                ? context.sdk.serverReady
+                : undefined;
+            return this.awaitBootstrap(context, bootstrapTask, serverReady);
+          });
           new InternalLoaderPlugin<Plugin.BaseCompilerType<'rspack'>>(
             context,
           ).apply(compiler);
@@ -481,9 +494,10 @@ export class RsdoctorRspackPlugin<
   private async awaitBootstrap(
     context: RsdoctorCompilerContext,
     bootstrapTask: Promise<void>,
+    ready = bootstrapTask,
   ) {
     try {
-      await bootstrapTask;
+      await ready;
     } catch (error) {
       this.clearBootstrapTask(context, bootstrapTask);
       throw error;

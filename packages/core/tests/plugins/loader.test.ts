@@ -49,6 +49,9 @@ describe('test src/utils/loader.ts', () => {
       skipLoaders: ['a', 'b'],
     };
 
+    const { host, ...options } = internalOptions;
+    const interceptorOptions = { ...options, server: { origin: host } };
+
     it('[string] rule.loader', () => {
       expect(
         interceptLoader(
@@ -62,7 +65,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -99,7 +102,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -133,7 +136,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -174,7 +177,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -223,7 +226,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -270,7 +273,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
           path.join(__dirname, '../../'),
         ),
@@ -326,7 +329,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           customLoaderResolver,
           compilerContext,
         ),
@@ -424,7 +427,7 @@ describe('test src/utils/loader.ts', () => {
             },
           ],
           proxyLoaderPath,
-          internalOptions,
+          interceptorOptions,
           loaderResolver,
         ),
       ).toStrictEqual([

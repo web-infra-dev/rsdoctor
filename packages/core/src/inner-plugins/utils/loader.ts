@@ -75,7 +75,12 @@ export type LoaderResolver = ReturnType<
 export function interceptLoader<T extends Plugin.BuildRuleSetRule>(
   rules: T[],
   loaderPath: string,
-  options: Omit<ProxyLoaderInternalOptions, 'loader' | 'hasOptions'>,
+  {
+    server,
+    ...options
+  }: Omit<ProxyLoaderInternalOptions, 'loader' | 'hasOptions' | 'host'> & {
+    server: Pick<SDK.RsdoctorServerInstance, 'origin'>;
+  },
   loaderResolver: LoaderResolver,
   cwd = process.cwd(),
 ): T[] {
@@ -118,6 +123,9 @@ export function interceptLoader<T extends Plugin.BuildRuleSetRule>(
         ? rule.options[Loader.LoaderInternalPropertyName]
         : {
             ...options,
+            get host() {
+              return server.origin;
+            },
             hasOptions: 'options' in rule && Boolean(rule.options),
             loader: 'loader' in rule ? resolve(rule.loader!) : '',
           };
@@ -130,7 +138,7 @@ export function interceptLoader<T extends Plugin.BuildRuleSetRule>(
   });
 }
 
-export async function reportLoader(
+export function reportLoader(
   ctx: Plugin.LoaderContext<ProxyLoaderOptions>,
   start: number,
   startHRTime: [number, number],
@@ -139,7 +147,7 @@ export async function reportLoader(
   code: string,
   err: Error | null | undefined,
   res: string | Buffer | null,
-  sourceMap?: Plugin.SourceMapInput,
+  sourceMap?: string | Plugin.SourceMap,
 ) {
   const end = Time.getCurrentTimestamp(start, startHRTime);
   const { loader, host } = getInternalLoaderOptions(ctx);
@@ -210,11 +218,11 @@ export async function reportLoader(
   if (sdk?.reportLoader) {
     sdk.reportLoader(loaderData);
     sdk.reportSourceMap(sourceMapData);
-    return loaderData;
+    return;
   }
 
   // fallback to request the url to report loader data
-  await Promise.all([
+  return Promise.all([
     Fetch.postJSON(
       `${host}${SDK.ServerAPI.API.ReportLoader}`,
       loaderData,
@@ -230,6 +238,4 @@ export async function reportLoader(
       logger.debug(`${err.message}`, '[RspackPlugin.ReportSourceMap][error]');
     }),
   ]);
-
-  return loaderData;
 }
