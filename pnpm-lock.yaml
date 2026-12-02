@@ -313,8 +313,8 @@ importers:
   .:
     devDependencies:
       '@microsoft/api-extractor':
-        specifier: ^7.59.4
-        version: 7.59.4(@types/node@24.12.3)
+        specifier: ^7.60.1
+        version: 7.60.2(@types/node@24.12.3)
       '@rspress/core':
         specifier: 2.1.5
         version: 2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1)
@@ -344,7 +344,7 @@ importers:
         version: 0.0.95
       rstack:
         specifier: 'catalog:'
-        version: 0.9.5(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2)
+        version: 0.9.5(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2)
 
   e2e:
     devDependencies:
@@ -1028,7 +1028,7 @@ importers:
         version: 1.0.0(@rsbuild/core@2.3.7)
       rstack:
         specifier: 'catalog:'
-        version: 0.9.5(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2)
+        version: 0.9.5(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -2616,12 +2616,12 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@microsoft/api-extractor-model@7.33.15':
-    resolution: {integrity: sha512-UpCnItIJwu03iNTWtJVKv8Qbf0MXN7WLQZUail9cpAQmnZiIX36YPRRoRxz0pocwytzUpmJhstsLkyW5tsaHBA==}
+  '@microsoft/api-extractor-model@7.33.17':
+    resolution: {integrity: sha512-wgwh//FGNsKXgJ6SS3587gfJrAOjfqD5nfWCZLtsB7CTTn8E+dynemhPgVoGwqgpGVPRQaXGWeuwBo8WTtcVJw==}
     engines: {node: '>=20.9.0'}
 
-  '@microsoft/api-extractor@7.59.4':
-    resolution: {integrity: sha512-XqseDKIw736qlhQwS9SOpbY4veOiP2Nc7YiWmgXXBmeA3kY9qGXw+Tu7DFpU9FvXywE1z8SvLJKUVxFpcX0kig==}
+  '@microsoft/api-extractor@7.60.2':
+    resolution: {integrity: sha512-owna1VUKWRkaLOuc31tI5f0/KGIGUCRT4Rm1ajboKwDTutyFS+mrl/TCeeQpp6rvw/5gXJBQDHg1Nk5ldC4jsw==}
     engines: {node: '>=20.9.0'}
     hasBin: true
 
@@ -3312,8 +3312,8 @@ packages:
       '@rstest/core': ^0.12.0
       playwright: ^1.49.1
 
-  '@rushstack/node-core-library@5.25.1':
-    resolution: {integrity: sha512-ozoRDwIx3jStOYpx86rFyXH4SaUR+DVT6HubQ59avLplJkWXSm5InztYH7RrOzzq9PJXTdq9/+lKX06SfkLVsA==}
+  '@rushstack/node-core-library@5.25.3':
+    resolution: {integrity: sha512-23r8C1bX9+YL+EfNZrvlKUYhJpHI6h6tvOTik6It3M44z0q4AomhRLjRLZ9hBxcmidbN5G94O61wC4ZihSWeUw==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@types/node': '*'
@@ -3333,8 +3333,8 @@ packages:
     resolution: {integrity: sha512-SHZdzc9b2ptUb5uvRWALtAceD/QKZ4UAnZjcaKviTMPmHBnW14gs7XDocn6sDv2EqgnxxFPFkpV7/I3cUijCbw==}
     engines: {node: '>=20.9.0'}
 
-  '@rushstack/terminal@0.24.7':
-    resolution: {integrity: sha512-o8J9nHOIwfYb0s0eG2WYhx7ed3YIvBXQHVFxYdXCmVdBOkTkdArJcgVzRS8ewUepmlic4nGgJPjKIVaNKSqEnA==}
+  '@rushstack/terminal@0.24.9':
+    resolution: {integrity: sha512-CqzfVWhyDoP42gNy70i+YN6uZPyFeRXjE88C2hbpyFZrZrHfpbjF6y4La3e/VoW3hdEIPEn5LAv+3UB1SztcVw==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@types/node': '*'
@@ -3342,8 +3342,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@rushstack/ts-command-line@5.3.17':
-    resolution: {integrity: sha512-pIwhWawZXAT0nTXwvcE/InQ7uaVAgSeIzILMb2mBrI01Hz1yEvxrhV2+DE2Fzux8aZY9OJTdLsI+sk9kZDuAJw==}
+  '@rushstack/ts-command-line@5.3.19':
+    resolution: {integrity: sha512-qPniAxmwWkdxC814p3hDA8yn10z0Oi2IDKC66VzYP/4a+YWu4cSs/+1MUdzb+fgvpoK9LLdugqSahxSQpwVY2w==}
     engines: {node: '>=20.9.0'}
 
   '@sec-ant/readable-stream@0.4.1':
@@ -8104,6 +8104,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -10142,29 +10147,29 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
 
-  '@microsoft/api-extractor-model@7.33.15(@types/node@24.12.3)':
+  '@microsoft/api-extractor-model@7.33.17(@types/node@24.12.3)':
     dependencies:
       '@microsoft/tsdoc': 0.17.0
       '@microsoft/tsdoc-config': 0.18.2
-      '@rushstack/node-core-library': 5.25.1(@types/node@24.12.3)
+      '@rushstack/node-core-library': 5.25.3(@types/node@24.12.3)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@microsoft/api-extractor@7.59.4(@types/node@24.12.3)':
+  '@microsoft/api-extractor@7.60.2(@types/node@24.12.3)':
     dependencies:
-      '@microsoft/api-extractor-model': 7.33.15(@types/node@24.12.3)
+      '@microsoft/api-extractor-model': 7.33.17(@types/node@24.12.3)
       '@microsoft/tsdoc': 0.17.0
       '@microsoft/tsdoc-config': 0.18.2
-      '@rushstack/node-core-library': 5.25.1(@types/node@24.12.3)
+      '@rushstack/node-core-library': 5.25.3(@types/node@24.12.3)
       '@rushstack/rig-package': 0.7.4
-      '@rushstack/terminal': 0.24.7(@types/node@24.12.3)
-      '@rushstack/ts-command-line': 5.3.17(@types/node@24.12.3)
+      '@rushstack/terminal': 0.24.9(@types/node@24.12.3)
+      '@rushstack/ts-command-line': 5.3.19(@types/node@24.12.3)
       diff: 8.0.4
       minimatch: 11.0.10
       resolve: 1.22.10
       semver: 7.7.4
       source-map: 0.6.1
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@types/node'
 
@@ -10602,12 +10607,12 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.5(@swc/helpers@0.5.24)
 
-  '@rslib/core@1.1.0(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(typescript@7.0.2)':
+  '@rslib/core@1.1.0(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(typescript@7.0.2)':
     dependencies:
       '@rsbuild/core': 2.3.7
-      rsbuild-plugin-dts: 1.1.0(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(@rsbuild/core@2.3.7)(typescript@7.0.2)
+      rsbuild-plugin-dts: 1.1.0(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(@rsbuild/core@2.3.7)(typescript@7.0.2)
     optionalDependencies:
-      '@microsoft/api-extractor': 7.59.4(@types/node@24.12.3)
+      '@microsoft/api-extractor': 7.60.2(@types/node@24.12.3)
       typescript: 7.0.2
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
@@ -10942,7 +10947,7 @@ snapshots:
       '@rstest/core': 0.12.6
       playwright: 1.55.1
 
-  '@rushstack/node-core-library@5.25.1(@types/node@24.12.3)':
+  '@rushstack/node-core-library@5.25.3(@types/node@24.12.3)':
     dependencies:
       ajv: 8.20.0
       ajv-draft-04: 1.0.0(ajv@8.20.0)
@@ -10964,17 +10969,17 @@ snapshots:
       jju: 1.4.0
       resolve: 1.22.10
 
-  '@rushstack/terminal@0.24.7(@types/node@24.12.3)':
+  '@rushstack/terminal@0.24.9(@types/node@24.12.3)':
     dependencies:
-      '@rushstack/node-core-library': 5.25.1(@types/node@24.12.3)
+      '@rushstack/node-core-library': 5.25.3(@types/node@24.12.3)
       '@rushstack/problem-matcher': 0.2.1(@types/node@24.12.3)
       supports-color: 8.1.1
     optionalDependencies:
       '@types/node': 24.12.3
 
-  '@rushstack/ts-command-line@5.3.17(@types/node@24.12.3)':
+  '@rushstack/ts-command-line@5.3.19(@types/node@24.12.3)':
     dependencies:
-      '@rushstack/terminal': 0.24.7(@types/node@24.12.3)
+      '@rushstack/terminal': 0.24.9(@types/node@24.12.3)
       '@types/argparse': 1.0.38
       argparse: 1.0.10
       string-argv: 0.3.2
@@ -15727,13 +15732,13 @@ snapshots:
       hash-base: 3.0.5
       inherits: 2.0.4
 
-  rsbuild-plugin-dts@1.1.0(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(@rsbuild/core@2.3.7)(typescript@7.0.2):
+  rsbuild-plugin-dts@1.1.0(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(@rsbuild/core@2.3.7)(typescript@7.0.2):
     dependencies:
       '@rsbuild/core': 2.3.7
       '@swc-next/parser': 0.7.0
       '@swc-next/walker': 0.7.0
     optionalDependencies:
-      '@microsoft/api-extractor': 7.59.4(@types/node@24.12.3)
+      '@microsoft/api-extractor': 7.60.2(@types/node@24.12.3)
       typescript: 7.0.2
     transitivePeerDependencies:
       - '@swc-next/parser-binding-wasm'
@@ -15758,10 +15763,10 @@ snapshots:
     dependencies:
       '@rspress/core': 2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1)
 
-  rstack@0.9.5(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2):
+  rstack@0.9.5(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(@rspress/core@2.1.5(@rspack/core@2.3.5(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))(typescript@7.0.2):
     dependencies:
       '@rsbuild/core': 2.3.7
-      '@rslib/core': 1.1.0(@microsoft/api-extractor@7.59.4(@types/node@24.12.3))(typescript@7.0.2)
+      '@rslib/core': 1.1.0(@microsoft/api-extractor@7.60.2(@types/node@24.12.3))(typescript@7.0.2)
       '@rslint/core': 0.10.1
       '@rstest/core': 0.12.6
       '@swc-next/parser': 0.8.1
@@ -16545,6 +16550,8 @@ snapshots:
   typed-query-selector@2.12.3: {}
 
   typescript@5.9.3: {}
+
+  typescript@6.0.3: {}
 
   typescript@7.0.2:
     optionalDependencies:
