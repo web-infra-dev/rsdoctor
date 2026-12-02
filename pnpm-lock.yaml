@@ -907,8 +907,8 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
       ws:
-        specifier: 8.22.1
-        version: 8.22.1
+        specifier: 8.23.0
+        version: 8.23.0
 
   packages/document:
     dependencies:
@@ -1061,7 +1061,7 @@ importers:
     devDependencies:
       '@midscene/test':
         specifier: 1.16.5
-        version: 1.16.5(@midscene/web@1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1))(@types/node@24.12.3)(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)(ws@8.22.1)
+        version: 1.16.5(@midscene/web@1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1))(@types/node@24.12.3)(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)(ws@8.23.0)
       '@midscene/web':
         specifier: 1.16.5
         version: 1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)
@@ -8391,8 +8391,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.22.1:
-    resolution: {integrity: sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -10177,7 +10177,7 @@ snapshots:
 
   '@microsoft/tsdoc@0.17.0': {}
 
-  '@midscene/core@1.16.5(supports-color@8.1.1)(ws@8.22.1)':
+  '@midscene/core@1.16.5(supports-color@8.1.1)(ws@8.23.0)':
     dependencies:
       '@midscene/shared': 1.16.5(supports-color@8.1.1)
       '@ui-tars/action-parser': 1.2.3
@@ -10189,7 +10189,7 @@ snapshots:
       jsonrepair: 3.15.0
       mdast-util-from-markdown: 2.0.2(supports-color@8.1.1)
       mdast-util-to-markdown: 2.2.1
-      openai: 6.3.0(ws@8.22.1)(zod@3.25.76)
+      openai: 6.3.0(ws@8.23.0)(zod@3.25.76)
       semver: 7.5.2
       undici: 6.29.1
       zod: 3.25.76
@@ -10197,9 +10197,9 @@ snapshots:
       - supports-color
       - ws
 
-  '@midscene/playground@1.16.5(supports-color@8.1.1)(ws@8.22.1)':
+  '@midscene/playground@1.16.5(supports-color@8.1.1)(ws@8.23.0)':
     dependencies:
-      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.22.1)
+      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.23.0)
       '@midscene/shared': 1.16.5(supports-color@8.1.1)
       cors: 2.8.6
       dotenv: 16.6.1
@@ -10222,10 +10222,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@midscene/test@1.16.5(@midscene/web@1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1))(@types/node@24.12.3)(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)(ws@8.22.1)':
+  '@midscene/test@1.16.5(@midscene/web@1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1))(@types/node@24.12.3)(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)(ws@8.23.0)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@24.12.3)
-      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.22.1)
+      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.23.0)
       '@midscene/shared': 1.16.5(supports-color@8.1.1)
       chalk: 4.1.2
       dotenv: 16.6.1
@@ -10250,8 +10250,8 @@ snapshots:
 
   '@midscene/web@1.16.5(debug@4.4.3(supports-color@8.1.1))(playwright@1.63.0)(supports-color@8.1.1)':
     dependencies:
-      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.22.1)
-      '@midscene/playground': 1.16.5(supports-color@8.1.1)(ws@8.22.1)
+      '@midscene/core': 1.16.5(supports-color@8.1.1)(ws@8.23.0)
+      '@midscene/playground': 1.16.5(supports-color@8.1.1)(ws@8.23.0)
       '@midscene/shared': 1.16.5(supports-color@8.1.1)
       cors: 2.8.6
       dayjs: 1.11.23
@@ -10262,7 +10262,7 @@ snapshots:
       semver: 7.5.2
       socket.io: 4.8.1(supports-color@8.1.1)
       socket.io-client: 4.8.1(supports-color@8.1.1)
-      ws: 8.22.1
+      ws: 8.23.0
       zod: 3.25.76
     transitivePeerDependencies:
       - bare-abort-controller
@@ -14533,9 +14533,9 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.0
 
-  openai@6.3.0(ws@8.22.1)(zod@3.25.76):
+  openai@6.3.0(ws@8.23.0)(zod@3.25.76):
     optionalDependencies:
-      ws: 8.22.1
+      ws: 8.23.0
       zod: 3.25.76
 
   opener@1.5.2: {}
@@ -14960,7 +14960,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       devtools-protocol: 0.0.1425554
       typed-query-selector: 2.12.3
-      ws: 8.22.1
+      ws: 8.23.0
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -16867,7 +16867,7 @@ snapshots:
 
   ws@8.21.3: {}
 
-  ws@8.22.1: {}
+  ws@8.23.0: {}
 
   wsl-utils@1.0.0:
     dependencies:

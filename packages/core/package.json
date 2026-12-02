@@ -75,7 +75,7 @@
     "string-loader": "0.0.1",
     "ts-loader": "^9.6.2",
     "typescript": "catalog:",
-    "ws": "8.22.1"
+    "ws": "8.23.0"
   },
   "peerDependencies": {
     "@rspack/core": "^2.0.0"
