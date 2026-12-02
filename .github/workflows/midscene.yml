@@ -145,7 +145,7 @@ jobs:
 
       - name: Run all Midscene cases
         id: midscene-test
-        uses: web-infra-dev/midscene-action@5ef922b20a69d69a0f34639c4c867ba2049f6ede # v1
+        uses: web-infra-dev/midscene-action@94837f568181d3e855a22a4854f4a2191ac82a6a # v1
         env:
           MIDSCENE_MODEL_API_KEY: ${{ secrets.MIDSCENE_MODEL_API_KEY }}
           MIDSCENE_MODEL_NAME: ${{ vars.MIDSCENE_MODEL_NAME || secrets.MIDSCENE_MODEL_NAME }}
