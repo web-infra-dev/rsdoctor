@@ -38,7 +38,7 @@
     "@rsdoctor/client": "workspace:*",
     "@rsdoctor/shared": "workspace:*",
     "@swc-next/parser": "0.6.1",
-    "caniuse-lite": "^1.0.30001829",
+    "caniuse-lite": "^1.0.30001830",
     "sirv": "catalog:",
     "source-map": "catalog:"
   },
@@ -75,7 +75,7 @@
     "string-loader": "0.0.1",
     "ts-loader": "^9.6.2",
     "typescript": "catalog:",
-    "ws": "8.23.0"
+    "ws": "8.23.1"
   },
   "peerDependencies": {
     "@rspack/core": "^2.0.0"
