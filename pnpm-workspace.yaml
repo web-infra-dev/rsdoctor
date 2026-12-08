@@ -78,7 +78,7 @@ overrides:
   minimatch: ^10.2.5
   nanoid: 3.3.18
   node-forge: 1.4.0
-  qs: 6.15.2
+  qs: 6.17.1
   rc-dialog: 9.1.0
   rc-tree: 5.7.2
   sirv: 3.0.2
