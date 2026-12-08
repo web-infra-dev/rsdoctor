@@ -18,7 +18,9 @@ Configure the Rsdoctor report server.
 
 Configure the port for the Rsdoctor report server.
 
-With the default value of `0`, the operating system assigns an available port when the server starts.
+With the default value of `0`, the operating system assigns an available port when the server starts. In a multi-compiler build, each compiler gets its own port.
+
+If you set a port and it is already in use, Rsdoctor tries the next ports. In a multi-compiler build, each later compiler starts from the previous compiler's port plus one.
 
 ```js
 new RsdoctorRspackPlugin({

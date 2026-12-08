@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'node:fs';
 import os from 'node:os';
 import type { ProxyLoaderInternalOptions, ProxyLoaderOptions } from '@/types';
-import { interceptLoader } from '@/inner-plugins/utils';
+import { hasParallelLoader, interceptLoader } from '@/inner-plugins/utils';
 import { InternalLoaderPlugin } from '@/inner-plugins/plugins/loader';
 
 describe('test src/utils/loader.ts', () => {
@@ -457,6 +457,38 @@ describe('test src/utils/loader.ts', () => {
           ],
         },
       ]);
+    });
+  });
+
+  describe('hasParallelLoader()', () => {
+    it('finds parallel loaders in use entries and nested rules', () => {
+      expect(
+        hasParallelLoader([
+          { test: /\.js$/, use: [{ loader: 'a', parallel: true }] },
+        ]),
+      ).toBe(true);
+      expect(
+        hasParallelLoader([
+          { oneOf: [{ rules: [{ use: { loader: 'a', parallel: {} } }] }] },
+        ]),
+      ).toBe(true);
+      expect(hasParallelLoader([{ loaders: [{ parallel: true }] }])).toBe(true);
+    });
+
+    it('treats a function use as possibly parallel', () => {
+      expect(hasParallelLoader([{ use: () => [] }])).toBe(true);
+    });
+
+    it('returns false without parallel loaders', () => {
+      expect(hasParallelLoader(undefined)).toBe(false);
+      expect(
+        hasParallelLoader([
+          '...',
+          null,
+          { loader: 'a' },
+          { use: ['b', { loader: 'c', parallel: false }] },
+        ]),
+      ).toBe(false);
     });
   });
 });

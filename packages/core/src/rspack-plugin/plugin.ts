@@ -2,6 +2,7 @@ import { Loader as BuildUtilLoader } from '../build-utils';
 import {
   ensureModulesChunksGraphFn,
   handleBriefModeReport,
+  hasParallelLoader,
   InternalBundlePlugin,
   InternalErrorReporterPlugin,
   InternalLoaderPlugin,
@@ -268,7 +269,8 @@ export class RsdoctorRspackPlugin<
         ]);
 
         if (!Loader.isVue(compiler)) {
-          compiler.hooks.beforeCompile.tapPromise(pluginTapName, () => {
+          compiler.hooks.beforeCompile.tapPromise(pluginTapName, async () => {
+            if (!hasParallelLoader(compiler.options.module.rules)) return;
             const bootstrapTask = this.ensureBootstrap(context);
             const serverReady =
               context.sdk instanceof RsdoctorSDK

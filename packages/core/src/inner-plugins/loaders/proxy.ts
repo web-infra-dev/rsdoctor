@@ -1,5 +1,6 @@
 import type { Plugin as PluginType } from '@rsdoctor/shared/types';
 import { Utils as BuildUtils } from '@/build-utils/build';
+import { logger } from '@/logger';
 import type { ProxyLoaderOptions } from '../../types';
 import {
   getInternalLoaderOptions,
@@ -34,32 +35,41 @@ function runTimedLoader(
     context: ReturnType<typeof BuildUtils.createLoaderContextTrap>,
   ) => LoaderResult,
 ): LoaderResult {
+  const start = Date.now();
+  const startHRTime = process.hrtime();
   const report = (
     sync: boolean,
     error: Error | null | undefined,
     result: string | Buffer | null,
     sourceMap?: string | PluginType.SourceMap,
-  ) =>
-    reportLoader(
-      context,
-      start,
-      startHRTime,
-      isPitch,
-      sync,
-      isPitch && error
-        ? `Loader Pitch ${sync ? 'Sync' : 'Async'} Error`
-        : input.toString(),
-      error,
-      result,
-      sourceMap,
-    );
+  ) => {
+    try {
+      return reportLoader(
+        context,
+        start,
+        startHRTime,
+        isPitch,
+        sync,
+        isPitch && error
+          ? `Loader Pitch ${sync ? 'Sync' : 'Async'} Error`
+          : input.toString(),
+        error,
+        result,
+        sourceMap,
+      );
+    } catch (reportError) {
+      logger.debug(
+        `${(reportError as Error).message}`,
+        '[RspackPlugin.ReportLoader][error]',
+      );
+      return undefined;
+    }
+  };
   const trap = BuildUtils.createLoaderContextTrap.call(
     context,
     (error, result, sourceMap) => report(false, error, result, sourceMap),
   );
 
-  const start = Date.now();
-  const startHRTime = process.hrtime();
   let result: LoaderResult;
   try {
     result = run(trap);
