@@ -43,12 +43,20 @@ rsdoctor analyze --profile <manifestFile>
 **参数定义**
 
 - `manifestFile` 即为 [manifest.json](../../config/options/term.mdx) 的路径（支持本地路径）
+- `--port <number>` 用于设置报告服务器的端口。
+- `--no-open` 用于启动报告服务器但不自动打开浏览器。
 
 **使用示例**
 
 ```bash
 rsdoctor analyze --profile "./dist/.rsdoctor/manifest.json"
 ```
+
+**多编译器报告**
+
+对于包含[多个编译器](/config/options/multiCompiler)的构建，可以传入任意一个编译器的 `manifest.json`。`analyze` 会同时加载该报告中列出的其他编译器（包括子编译器），你可以在报告页面上通过 **Compiler** 选择器在它们之间切换。
+
+每个编译器使用独立的端口提供服务，`--port` 只作用于你传入的 `manifest.json` 所对应的编译器。无法加载 `manifest.json` 的编译器会被跳过，并输出警告。
 
 ### bundle-diff 命令
 

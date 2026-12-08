@@ -43,12 +43,20 @@ rsdoctor analyze --profile <manifestFile>
 **Parameter Definition**
 
 - `manifestFile` is the path to the [manifest.json](../../config/options/term.mdx) file (supports local path)
+- `--port <number>` sets the port of the report server.
+- `--no-open` starts the report server without opening the browser.
 
 **Usage Example**
 
 ```bash
 rsdoctor analyze --profile "./dist/.rsdoctor/manifest.json"
 ```
+
+**Multi-compiler reports**
+
+For a build with [multiple compilers](/config/options/multiCompiler), pass the `manifest.json` of any compiler. `analyze` also loads the other compilers listed in that report, including child compilers, so you can switch between them with the **Compiler** selector on the report page.
+
+Each compiler is served on its own port. `--port` applies to the compiler whose `manifest.json` you passed. A compiler whose `manifest.json` cannot be loaded is skipped with a warning.
 
 ### `bundle-diff` command
 
