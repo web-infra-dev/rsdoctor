@@ -916,8 +916,8 @@ importers:
         specifier: 2.1.6
         version: 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1)
       '@rstackjs/doc-ui':
-        specifier: 1.14.12
-        version: 1.14.12(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))
+        specifier: 1.15.0
+        version: 1.15.0(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))
       react-markdown:
         specifier: 'catalog:'
         version: 10.1.0(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)
@@ -3272,8 +3272,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rstackjs/doc-ui@1.14.12':
-    resolution: {integrity: sha512-P7Ys2e5wm5b+na7T16THgMfSWKy+G5s7y/QwLr7gOKefFenkJgPDOu4BG0XTcfLu2sy9ZkMG82vaoR4i/qcHuQ==}
+  '@rstackjs/doc-ui@1.15.0':
+    resolution: {integrity: sha512-TKHnNcgA0BJ/APiDLdd9+hlq8Hgd2y/ovrJYyx41DdLW7XQNPPvN9VDH53kgFaHq5o81EiUAVj4JV+ELbKPGtQ==}
     peerDependencies:
       '@rspress/core': '>=2.0.0'
     peerDependenciesMeta:
@@ -10846,7 +10846,7 @@ snapshots:
   '@rstackjs/cli-win32-x64-msvc@0.10.0':
     optional: true
 
-  '@rstackjs/doc-ui@1.14.12(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@rstackjs/doc-ui@1.15.0(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1))':
     optionalDependencies:
       '@rspress/core': 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(micromark-util-types@2.0.1)(micromark@4.0.1(supports-color@8.1.1))(supports-color@8.1.1)
 
