@@ -67,7 +67,7 @@ Rsdoctor 提供的 Loader 耗时是**预估耗时**。无法统计到准确耗�
 
 如果模块体积仍然缺失，请检查是否有插件修改了产物代码却未同步更新 source map。排查时，可以尝试仅在运行 Rsdoctor 时开启 source map：
 
-```js title="rspack.config.mjs"
+```js filename="rspack.config.mjs"
 export default {
   // 将 false 替换为项目原有的 devtool 配置值。
   devtool: process.env.RSDOCTOR === 'true' ? 'source-map' : false,
