@@ -98,22 +98,25 @@ describe('analyze command', () => {
     expect(series!.map((item) => item.name)).toEqual(['web']);
   });
 
-  it('starts the selected compiler first and keeps it as the MCP default', async () => {
+  it('starts the selected compiler first', async () => {
     createReport();
     const bootstrap = rs.spyOn(RsdoctorSDK.prototype, 'bootstrap');
 
     await run();
 
     const [web, worker] = bootstrap.mock.contexts as RsdoctorSDK[];
-    const mcp = JSON.parse(
-      fs.readFileSync(path.join(root, '.cache/rsdoctor/mcp.json'), 'utf8'),
-    );
 
     expect([web.name, worker.name]).toEqual(['web', 'worker']);
-    expect(mcp).toEqual({
-      port: web.server.port,
-      portList: { web: web.server.port, worker: worker.server.port },
-    });
+  });
+
+  it('does not write an MCP port file to the home directory', async () => {
+    createReport();
+
+    await run();
+
+    expect(fs.existsSync(path.join(root, '.cache/rsdoctor/mcp.json'))).toBe(
+      false,
+    );
   });
 
   it('loads siblings of a URL profile only from its origin', async () => {

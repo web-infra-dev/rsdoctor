@@ -2,7 +2,6 @@ import { Common, SDK, Thirdparty, Client } from '@rsdoctor/shared/types';
 import { Server } from '@/build-utils';
 import serve from 'sirv';
 import { Bundle } from '@rsdoctor/shared/common-browser';
-import * as GlobalConfig from '@/common/global-config';
 import assert from 'assert';
 import cors from 'cors';
 import fs from 'fs';
@@ -52,10 +51,6 @@ export type RsdoctorServerOptions = {
   innerClientOverrides?: SDK.SDKOptionsType['innerClientOverrides'];
   printServerUrl?: boolean;
   cors?: SDK.RsdoctorServerConfig['cors'];
-};
-
-export type RsdoctorServerBootstrapOptions = {
-  isDefaultMcpPort?: boolean;
 };
 
 function isAddressInUseError(error: unknown) {
@@ -212,9 +207,7 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
     };
   }
 
-  async bootstrap({
-    isDefaultMcpPort = true,
-  }: RsdoctorServerBootstrapOptions = {}) {
+  async bootstrap() {
     if (!this.disposed) {
       return;
     }
@@ -231,12 +224,6 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
       token: this._socketToken,
     });
     await this._socket.bootstrap();
-
-    GlobalConfig.writeMcpPort(this.port, this.sdk.name, isDefaultMcpPort);
-
-    logger.debug(
-      `Successfully wrote mcp.json for ${chalk.cyan(this.sdk.name)} builder`,
-    );
 
     this.disposed = false;
 

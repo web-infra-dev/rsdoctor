@@ -159,7 +159,7 @@ example: ${bin} ${Commands.Analyze} --profile "${Constants.RsdoctorOutputManifes
 
       try {
         for (const item of sdks.values()) {
-          await item.bootstrap({ isDefaultMcpPort: item === sdk });
+          await item.bootstrap();
         }
       } catch (error) {
         await sdk.dispose();
