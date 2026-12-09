@@ -347,24 +347,24 @@ export function createLoaderContextTrap(
   final: (
     err: Error | null | undefined,
     res: string | Buffer | null,
-    sourceMap?: Plugin.SourceMapInput,
-  ) => void,
+    sourceMap?: string | Plugin.SourceMap,
+  ) => void | Promise<unknown>,
 ) {
-  // callback
-  const cb = this.callback;
-  let callback: typeof this.callback = (...args: any[]) => {
-    final(args[0], args[1] ?? null, args[2]);
-    return cb.call(this, ...args);
-  };
-  // async
-  const ac = this.async;
-  let async: typeof this.async = (...args) => {
-    const cb = ac(...args);
-    return (...args) => {
-      final(args[0], args[1] ?? null, args[2] as Plugin.SourceMapInput);
-      return cb(...args);
+  const startAsync = this.async;
+  const wrapCallback =
+    (originalCallback: typeof this.callback, isAsync: boolean) =>
+    (...args: Parameters<typeof originalCallback>) => {
+      const pending = final(args[0], args[1] ?? null, args[2]);
+      if (pending) {
+        const done = isAsync ? originalCallback : startAsync.call(this);
+        void pending.then(() => done(...args), done);
+      } else {
+        originalCallback.call(this, ...args);
+      }
     };
-  };
+  let callback = wrapCallback(this.callback, false);
+  let async: typeof this.async = () =>
+    wrapCallback(startAsync.call(this), true);
 
   // proxy loader context for async loader function.
   const trap = new Proxy(this, {

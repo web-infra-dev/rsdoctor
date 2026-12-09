@@ -191,9 +191,6 @@ describe('atomic write manifest', () => {
             root: process.cwd(),
             config: {
               noServer: true,
-              server: {
-                port: 10000 + Math.floor(Math.random() * 20000),
-              },
             },
           });
 
