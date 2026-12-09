@@ -67,7 +67,7 @@ If module sizes are available but code is missing, check [`output.reportCodeType
 
 If module sizes are still missing, check whether a plugin changes generated code without updating its source maps. To help diagnose the issue, try enabling source maps only when running Rsdoctor:
 
-```js title="rspack.config.mjs"
+```js filename="rspack.config.mjs"
 export default {
   // Replace false with your project's existing devtool value.
   devtool: process.env.RSDOCTOR === 'true' ? 'source-map' : false,

@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@microsoft/api-extractor": "^7.60.2",
-    "@rspress/core": "2.1.6",
+    "@rspress/core": "2.2.0",
     "@rstackjs/maintainer-skills": "catalog:",
     "@rstackjs/skills": "catalog:",
     "@scripts/config": "workspace:*",

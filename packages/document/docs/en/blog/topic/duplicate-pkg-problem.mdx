@@ -44,7 +44,7 @@ However, before using them, it is important to consider the compatibility betwee
 
 Almost all bundlers support customizing the resolution paths for npm packages. Therefore, we can eliminate duplicate dependencies by manually specifying the resolve paths for packages during compilation. For example, using **Rspack**, if `lodash` is duplicated in the build, we can configure it as follows to specify the resolve paths for all `lodash` packages to the `node_modules` directory in the current directory.
 
-```js title="rspack.config.js"
+```js filename="rspack.config.js"
 const path = require('path');
 
 module.exports = {
