@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@rspress/core": "2.1.6",
-    "@rstackjs/doc-ui": "1.14.12",
+    "@rstackjs/doc-ui": "1.15.0",
     "react-markdown": "catalog:"
   },
   "devDependencies": {
