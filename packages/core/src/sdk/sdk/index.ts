@@ -30,6 +30,8 @@ export class RsdoctorSDK<
 {
   public server: RsdoctorServer;
 
+  public serverReady?: Promise<void>;
+
   public extraConfig: SDK.SDKOptionsType | undefined;
 
   public type: SDK.ToDataType;
@@ -82,7 +84,8 @@ export class RsdoctorSDK<
   async bootstrap() {
     logger.debug(`${Date.now()}`, '[RsdoctorSDK][bootstrap start]');
     if (this.server) {
-      await this.server.bootstrap();
+      this.serverReady = this.server.bootstrap();
+      await this.serverReady;
     }
     await super.bootstrap();
     logger.debug(
@@ -95,6 +98,7 @@ export class RsdoctorSDK<
     logger.debug(`${Date.now()}`, '[RsdoctorSDK][dispose start]');
     if (this.server) {
       await this.server.dispose();
+      this.serverReady = undefined;
     }
     await super.dispose();
     logger.debug(`${Date.now()}`, '[RsdoctorSDK][dispose end]');
