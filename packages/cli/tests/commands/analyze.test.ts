@@ -60,10 +60,20 @@ describe('analyze command', () => {
 
   it('serves every compiler from its own origin', async () => {
     createReport();
+    // The CLI port only applies to the first compiler. A shared default
+    // can push the second server onto a port blocked by fetch (e.g. 6000).
+    const bootstrap = RsdoctorSDK.prototype.bootstrap;
+    rs.spyOn(RsdoctorSDK.prototype, 'bootstrap').mockImplementation(function (
+      this: RsdoctorSDK,
+    ) {
+      this.server.port = 0;
+      return bootstrap.call(this);
+    });
     const { server } = await run();
 
     const web = await fetchManifest(server.origin);
     const [webOrigin, workerOrigin] = web.series!.map((item) => item.origin);
+    expect(workerOrigin).not.toBe(webOrigin);
     const hash = await fetch(`${workerOrigin}/api/data/key`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
