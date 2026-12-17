@@ -72,10 +72,33 @@ export type LoaderResolver = ReturnType<
   Plugin.BaseCompiler['resolverFactory']['get']
 >;
 
+export function hasParallelLoader(rules: unknown): boolean {
+  if (!Array.isArray(rules)) return false;
+  return rules.some((rule) => {
+    if (!rule || typeof rule !== 'object') return false;
+    const { parallel, use, loaders, rules, oneOf } = rule as Record<
+      string,
+      unknown
+    >;
+    if (parallel || typeof use === 'function') return true;
+    return (
+      hasParallelLoader(Array.isArray(use) ? use : [use]) ||
+      hasParallelLoader(loaders) ||
+      hasParallelLoader(rules) ||
+      hasParallelLoader(oneOf)
+    );
+  });
+}
+
 export function interceptLoader<T extends Plugin.BuildRuleSetRule>(
   rules: T[],
   loaderPath: string,
-  options: Omit<ProxyLoaderInternalOptions, 'loader' | 'hasOptions'>,
+  {
+    server,
+    ...options
+  }: Omit<ProxyLoaderInternalOptions, 'loader' | 'hasOptions' | 'host'> & {
+    server: Pick<SDK.RsdoctorServerInstance, 'origin'>;
+  },
   loaderResolver: LoaderResolver,
   cwd = process.cwd(),
 ): T[] {
@@ -118,6 +141,9 @@ export function interceptLoader<T extends Plugin.BuildRuleSetRule>(
         ? rule.options[Loader.LoaderInternalPropertyName]
         : {
             ...options,
+            get host() {
+              return server.origin;
+            },
             hasOptions: 'options' in rule && Boolean(rule.options),
             loader: 'loader' in rule ? resolve(rule.loader!) : '',
           };
