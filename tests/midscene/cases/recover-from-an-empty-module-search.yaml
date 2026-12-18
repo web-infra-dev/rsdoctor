@@ -3,7 +3,9 @@ cases:
     tags: [exploration]
     steps:
       - app.open: { path: '/#/bundle/size' }
-      - aiAct: Open Search Module and search for nonexistent-midscene-module.
+      - aiAct: Click the blue "Search Module" button above the Output Assets List.
+      - aiAssert: The "Search Modules" dialog is visible.
+      - aiAct: Enter "nonexistent-midscene-module" in the "input search module name" field inside the dialog and press Enter.
       - aiAssert: The Search Modules dialog displays No modules found.
-      - aiAct: Replace the query with large-data.js and submit the search.
+      - aiAct: Replace the query in the "Search Modules" dialog with "large-data.js" and press Enter.
       - aiAssert: A large-data.js result is visible instead of the empty-state message.

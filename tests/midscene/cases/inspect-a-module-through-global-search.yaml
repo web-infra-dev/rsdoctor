@@ -3,7 +3,9 @@ cases:
     tags: [exploration]
     steps:
       - app.open: { path: '/#/bundle/size' }
-      - aiAct: Open Search Module, search for small-data.js, and submit the search.
+      - aiAct: Click the blue "Search Module" button above the Output Assets List.
+      - aiAssert: The "Search Modules" dialog is visible.
+      - aiAct: Enter "small-data.js" in the "input search module name" field inside the dialog and press Enter.
       - aiAssert: The Search Modules dialog lists small-data.js in the small asset and no large-data.js result.
       - aiAct: Close the Search Modules dialog using its close button, then select small.js in Output Assets List.
       - aiAssert: The Search Modules dialog is closed and Modules of "small.js" contains small-data.js.
