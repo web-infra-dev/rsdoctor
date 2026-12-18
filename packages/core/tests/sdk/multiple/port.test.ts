@@ -35,10 +35,18 @@ describe('multi-compiler server ports', () => {
     }
   });
 
-  it('offsets later compilers from an explicit port', () => {
-    const slaves = createSlaves(41000);
-    expect(slaves.map((sdk) => sdk.server.port)).toEqual([41000, 41001]);
-  });
+  it.each([
+    { start: 41000, next: 41001 },
+    { start: 5999, next: 6001 },
+    { start: 6664, next: 6670 },
+    { start: 65_535, next: 0 },
+  ])(
+    'selects port $next after $start for the next compiler',
+    ({ start, next }) => {
+      const slaves = createSlaves(start);
+      expect(slaves.map((sdk) => sdk.server.port)).toEqual([start, next]);
+    },
+  );
 
   it('shares a build session between an omitted port and port 0', () => {
     const options = {

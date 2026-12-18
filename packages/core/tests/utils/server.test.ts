@@ -38,8 +38,8 @@ describe('test src/server.ts', () => {
     { code: 'EADDRINUSE', port: 65_535, attempts: [65_535, 0] },
     {
       code: 'EADDRINUSE',
-      port: 3543,
-      attempts: [...Array.from({ length: 20 }, (_, i) => 3543 + i), 0],
+      port: 5999,
+      attempts: [5999, ...Array.from({ length: 19 }, (_, i) => 6001 + i), 0],
     },
     { code: 'EACCES', port: 65_535, attempts: [65_535, 0] },
     { code: 'EADDRINUSE', port: 0, attempts: [0] },

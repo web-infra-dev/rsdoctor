@@ -191,7 +191,7 @@ export class RsdoctorServer implements SDK.RsdoctorServerInstance {
           throw error;
         }
         lastError = error;
-        expectedPort = port === 65_535 ? 0 : port + 1;
+        expectedPort = Server.getNextPort(port);
       }
     }
 

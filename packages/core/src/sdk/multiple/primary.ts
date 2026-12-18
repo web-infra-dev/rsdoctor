@@ -1,4 +1,5 @@
 import { Common, Constants, Manifest, SDK } from '@rsdoctor/shared/types';
+import { Server } from '@/build-utils';
 import { RsdoctorSDK } from '../sdk';
 import { RsdoctorSlaveServer } from './server';
 import type { RsdoctorSDKController } from './controller';
@@ -73,7 +74,7 @@ export class RsdoctorPrimarySDK
     if (lastSdk) {
       const port =
         this.server.port > 0 && lastSdk.server.port > 0
-          ? lastSdk.server.port + 1
+          ? Server.getNextPort(lastSdk.server.port)
           : this.server.port;
       this.server = new RsdoctorSlaveServer(this, port, {
         cors: extraConfig?.server?.cors,
