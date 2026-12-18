@@ -2,16 +2,32 @@ import { connect } from 'connect-next';
 import http from 'http';
 import os from 'os';
 import gp from 'get-port';
+import type { AddressInfo } from 'net';
 import { execFileSync } from 'child_process';
 import { Thirdparty } from '@rsdoctor/shared/types';
-import { Algorithm } from '@rsdoctor/shared/common-browser';
-
-// see https://neo4j.com/developer/kb/list-of-restricted-ports-in-browsers
-const RESTRICTED_PORTS = [3659, 4045, 6000, 6665, 6666, 6667, 6668, 6669];
 
 const MAX_PORT_ATTEMPTS = 20;
+const FETCH_BLOCKED_PORTS = new Set([
+  0, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77,
+  79, 87, 95, 101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135,
+  137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531,
+  532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720,
+  1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668,
+  6669, 6679, 6697, 10080,
+]);
 
 export const defaultHost = '127.0.0.1';
+export const defaultPort = 0;
+
+export function getNextPort(port: number) {
+  if (port === 65_535) return defaultPort;
+
+  let next = port + 1;
+  while (FETCH_BLOCKED_PORTS.has(next)) {
+    next++;
+  }
+  return next;
+}
 
 function validatePort(port: unknown): number {
   if (
@@ -26,16 +42,6 @@ function validatePort(port: unknown): number {
   return port;
 }
 
-function getRandomPort(min: number, max: number) {
-  let port: number;
-  do {
-    port = Algorithm.random(min, max);
-  } while (RESTRICTED_PORTS.includes(port));
-  return port;
-}
-
-export const defaultPort = getRandomPort(3000, 8999);
-
 export async function getPort(expectPort: number, host = defaultHost) {
   return gp({ port: expectPort, host });
 }
@@ -44,7 +50,12 @@ export const createGetPortSyncFunctionString = (
   expectPort: number,
   host = defaultHost,
 ) => {
-  const port = validatePort(expectPort);
+  const ports: number[] = [];
+  let port = validatePort(expectPort);
+  while (port !== 0 && ports.length < MAX_PORT_ATTEMPTS) {
+    ports.push(port);
+    port = getNextPort(port);
+  }
 
   return `
 (() => {
@@ -64,27 +75,19 @@ function getPort(expectPort, host) {
   });
 }
 
-async function getAvailablePort(expectPort) {
-  let port = expectPort;
-  let attempts = 0;
-  while (true) {
+async function getAvailablePort() {
+  for (const port of ${JSON.stringify(ports)}) {
     try {
       return await getPort(port, ${JSON.stringify(host)});
     } catch (error) {
-      if (port === 0) throw error;
-      if (error.code === 'EACCES') {
-        port = 0;
-      } else if (error.code === 'EADDRINUSE') {
-        attempts++;
-        port = attempts >= ${MAX_PORT_ATTEMPTS} || port === 65_535 ? 0 : port + 1;
-      } else {
-        throw error;
-      }
+      if (error.code === 'EACCES') break;
+      if (error.code !== 'EADDRINUSE') throw error;
     }
   }
+  return getPort(0, ${JSON.stringify(host)});
 }
 
-getAvailablePort(${port}).then(
+getAvailablePort().then(
   port => process.stdout.write(port.toString()),
   error => {
     process.stderr.write(String(error.code || error.message));
@@ -155,6 +158,7 @@ export async function createServer(
     server.once('error', onError);
     server.listen(port, host, () => {
       server.off('error', onError);
+      res.port = (server.address() as AddressInfo).port;
       resolve(res);
     });
   });

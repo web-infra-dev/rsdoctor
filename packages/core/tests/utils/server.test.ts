@@ -38,8 +38,8 @@ describe('test src/server.ts', () => {
     { code: 'EADDRINUSE', port: 65_535, attempts: [65_535, 0] },
     {
       code: 'EADDRINUSE',
-      port: 3543,
-      attempts: [...Array.from({ length: 20 }, (_, i) => 3543 + i), 0],
+      port: 5999,
+      attempts: [5999, ...Array.from({ length: 19 }, (_, i) => 6001 + i), 0],
     },
     { code: 'EACCES', port: 65_535, attempts: [65_535, 0] },
     { code: 'EADDRINUSE', port: 0, attempts: [0] },
@@ -88,12 +88,17 @@ describe('test src/server.ts', () => {
     expect(Number(result.stdout)).toBeGreaterThan(0);
   });
 
-  it('binds to 127.0.0.1 by default', async () => {
-    const { server, close } = await Server.createServer(0);
+  it('binds to an OS-assigned port on 127.0.0.1 by default', async () => {
+    expect(Server.defaultPort).toBe(0);
+    const { server, port, close } = await Server.createServer(
+      Server.defaultPort,
+    );
 
     try {
       const address = server.address() as AddressInfo;
       expect(address.address).toEqual(defaultHost);
+      expect(port).toBeGreaterThan(0);
+      expect(port).toBe(address.port);
       expect(createGetPortSyncFunctionString(3543)).toContain(
         `getPort(port, ${JSON.stringify(defaultHost)})`,
       );
