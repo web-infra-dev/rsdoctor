@@ -52,5 +52,7 @@ describe('test src/common/time.ts', () => {
     expect(Time.formatCosts(1.12)).toStrictEqual('1.1ms');
     expect(Time.formatCosts(0.567)).toStrictEqual('0.57ms');
     expect(Time.formatCosts(0.004)).toStrictEqual('0.004ms');
+    expect(Time.formatCosts(59999)).toStrictEqual('1min');
+    expect(Time.formatCosts(7199000)).toStrictEqual('2hours');
   });
 });
