@@ -31,7 +31,7 @@
     "cross-env": "catalog:",
     "cspell-ban-words": "^0.0.4",
     "heading-case": "^2.0.3",
-    "pkg-pr-new": "0.0.95",
+    "pkg-pr-new": "0.0.96",
     "rstack": "catalog:"
   },
   "packageManager": "pnpm@12.23.0",
