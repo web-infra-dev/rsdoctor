@@ -94,30 +94,43 @@ export async function getAssetsModulesData(
     gzipLevel: opts.gzipLevel,
   };
 
+  const allModules = moduleGraph.getModules();
   if (compressionOptions.gzip === false) {
-    for (const module of moduleGraph.getModules()) {
+    for (const module of allModules) {
       module.setSize({ gzipSize: 0 });
     }
   }
 
-  for (const module of moduleGraph.getModules()) {
+  for (const module of allModules) {
     module.setSize({ brotliSize: undefined });
   }
 
   // Parse assets with sourcemap using sourcemap data
   if (sourceMapSets.size > 0) {
     time(`Start Parse bundle by sourcemap.`);
+    // A file can occur in multiple layers. Group once instead of scanning
+    // the graph for each source map path.
+    const modulesByPath = new Map<string, SDK.ModuleInstance[]>();
+    for (const module of allModules) {
+      const matches = modulesByPath.get(module.path);
+      if (matches) {
+        matches.push(module);
+      } else {
+        modulesByPath.set(module.path, [module]);
+      }
+    }
     for (const [modulePath, codes] of sourceMapSets.entries()) {
-      const modules = moduleGraph.getModuleByFile(modulePath);
+      const matches = modulesByPath.get(modulePath);
+      if (!matches) continue;
       const gzipSize = tryGetGzipSize(codes, compressionOptions);
       const brotliSize = tryGetBrotliSize(codes, compressionOptions);
-      for (const module of modules) {
-        module?.setSize({
+      for (const module of matches) {
+        module.setSize({
           parsedSize: codes.length,
           gzipSize,
           brotliSize,
         });
-        module?.setSource({ parsedSource: codes });
+        module.setSource({ parsedSource: codes });
       }
     }
     timeEnd(`Start Parse bundle by sourcemap.`);
