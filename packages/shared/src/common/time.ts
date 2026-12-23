@@ -28,8 +28,12 @@ export function formatCosts(costs: number | string): string {
       let mins = sec / 60;
       // more than 1hour
       if (mins >= 60) {
-        const hours = toFixedDigits(mins / 60, 0);
-        const restMins = toFixedDigits(mins % 60, 1);
+        let hours = toFixedDigits(mins / 60, 0);
+        let restMins = toFixedDigits(mins % 60, 1);
+        if (restMins >= 60) {
+          hours += 1;
+          restMins = 0;
+        }
         const hUnit = getUnit(hours, 'h');
 
         if (restMins > 0) {
@@ -48,7 +52,11 @@ export function formatCosts(costs: number | string): string {
       return `${mins}${mUnit}`;
     }
 
-    return `${toFixedDigits(sec, 1)}s`;
+    const roundedSec = toFixedDigits(sec, 1);
+    if (roundedSec >= 60) {
+      return '1min';
+    }
+    return `${roundedSec}s`;
   }
 
   if (costs >= 10) {
