@@ -8,9 +8,9 @@
   },
   "devDependencies": {
     "@actions/core": "^1.11.1",
-    "@lynx-js/react": "^0.130.1",
-    "@lynx-js/react-rsbuild-plugin": "^0.22.9",
-    "@lynx-js/rspeedy": "^0.19.5",
+    "@lynx-js/react": "^0.130.2",
+    "@lynx-js/react-rsbuild-plugin": "^0.22.10",
+    "@lynx-js/rspeedy": "^0.19.6",
     "@rsbuild/plugin-less": "catalog:",
     "@rsdoctor/cli": "workspace:*",
     "@rsdoctor/core": "workspace:*",
