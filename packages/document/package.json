@@ -21,7 +21,7 @@
     "preview": "rs doc preview"
   },
   "dependencies": {
-    "@rspress/core": "2.2.0",
+    "@rspress/core": "2.2.1",
     "@rstackjs/doc-ui": "1.15.1",
     "react-markdown": "catalog:"
   },
@@ -29,8 +29,8 @@
     "@rsbuild/plugin-sass": "catalog:",
     "@rsdoctor/core": "workspace:*",
     "@rsdoctor/shared": "workspace:*",
-    "@rspress/plugin-algolia": "2.2.0",
-    "@rspress/plugin-client-redirects": "2.2.0",
+    "@rspress/plugin-algolia": "2.2.1",
+    "@rspress/plugin-client-redirects": "2.2.1",
     "@rspress/plugin-rss": "2.2.0",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
