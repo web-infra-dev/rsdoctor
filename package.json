@@ -22,7 +22,7 @@
     "test:all": "pnpm run test && pnpm run e2e"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "^7.60.2",
+    "@microsoft/api-extractor": "^7.61.2",
     "@rspress/core": "2.2.1",
     "@rstackjs/maintainer-skills": "catalog:",
     "@rstackjs/skills": "catalog:",
